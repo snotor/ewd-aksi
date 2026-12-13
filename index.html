@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="hu">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -9,23 +9,32 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="EW-D aksi">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="theme-color" content="#FAFAF8">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#FAFAF8">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#121212">
 <title>EW-D aksi</title>
-<meta name="claude:search" content="A bilingual Hungarian and English, one-screen battery translator for a wireless handheld microphone running on rechargeable AA cells. Drag along a single bar with two percentage scales, what the transmitter shows and the real charge, and read off the estimated time left. The bar lies flat in landscape and stands upright in portrait, in a calm black-and-white editorial look. Also known as a battery gauge, runtime lookup or charge converter.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;500&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<meta name="description" content="Sennheiser EW-D handheld battery estimate for Eneloop Pro AA cells: drag to the percentage the mic shows to see real charge and time left.">
+<link rel="icon" type="image/png" href="icon-192.png">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#FAFAF8,#121212);--ink:light-dark(#141414,#F2F2EE);--mute:light-dark(#8A8A86,#8F8F8A);--real-ink:light-dark(#6B6A66,#A8A8A3);--track:light-dark(#ECEBE6,#232322);--fill:light-dark(#141414,#F2F2EE);--real:light-dark(#BDBBB4,#555552);--warn:#C8371D}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+@font-face{font-family:'Inter';font-style:normal;font-weight:400;font-display:swap;src:url(inter-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Inter';font-style:normal;font-weight:400;font-display:swap;src:url(inter-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Inter';font-style:normal;font-weight:500;font-display:swap;src:url(inter-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Inter';font-style:normal;font-weight:500;font-display:swap;src:url(inter-latin-ext-500-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:300;font-display:swap;src:url(inter-tight-latin-300-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:300;font-display:swap;src:url(inter-tight-latin-ext-300-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:500;font-display:swap;src:url(inter-tight-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:500;font-display:swap;src:url(inter-tight-latin-ext-500-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+:root{color-scheme:light dark;--bg:#FAFAF8;--ink:#141414;--mute:#8A8A86;--real-ink:#6B6A66;--track:#ECEBE6;--fill:#141414;--real:#BDBBB4;--warn:#C8371D}
+@media (prefers-color-scheme:dark){:root{--bg:#121212;--ink:#F2F2EE;--mute:#8F8F8A;--real-ink:#A8A8A3;--track:#232322;--fill:#F2F2EE;--real:#555552}}
 *{box-sizing:border-box;min-width:0}
-html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;font-variant-numeric:tabular-nums}
+html,body{height:100%;overscroll-behavior:none}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;-webkit-text-size-adjust:100%;text-size-adjust:100%;touch-action:manipulation;font-variant-numeric:tabular-nums}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
+<noscript><p style="padding:24px">Az apphoz JavaScript kell. / This app needs JavaScript.</p></noscript>
 <style>
-main{height:100dvh;display:grid;gap:clamp(16px,3vw,40px);padding:max(20px,env(safe-area-inset-top)) max(24px,env(safe-area-inset-right)) max(20px,env(safe-area-inset-bottom)) max(24px,env(safe-area-inset-left));grid-template-rows:auto 1fr auto;grid-template-areas:"head" "read" "bar"}
+main{height:100vh;height:100dvh;display:grid;gap:clamp(16px,3vw,40px);padding:max(20px,env(safe-area-inset-top)) max(24px,env(safe-area-inset-right)) max(28px,env(safe-area-inset-bottom)) max(24px,env(safe-area-inset-left));grid-template-rows:auto minmax(0,1fr) auto auto minmax(0,1fr);grid-template-areas:"head" "." "read" "bar" "."}
 header{grid-area:head;border-bottom:1px solid var(--ink);padding-bottom:12px;display:flex;justify-content:space-between;align-items:baseline;gap:4px 16px;flex-wrap:wrap}
 h1{margin:0;font:300 clamp(22px,3vw,30px)/1.1 "Inter Tight",sans-serif;letter-spacing:-.01em}
 h1 span{color:var(--mute)}
@@ -167,17 +176,25 @@ function fromPoint(e){
  const f=portrait()?(r.bottom-e.clientY)/r.height:(e.clientX-r.left)/r.width;
  val=Math.max(0,Math.min(100,Math.round(f*100)));render();
 }
-wrap.addEventListener('pointerdown',e=>{wrap.setPointerCapture(e.pointerId);fromPoint(e)});
-wrap.addEventListener('pointermove',e=>{if(wrap.hasPointerCapture(e.pointerId))fromPoint(e)});
+wrap.addEventListener('pointerdown',e=>{if(e.target.closest('#key'))return;e.preventDefault();try{wrap.setPointerCapture(e.pointerId)}catch(_){}fromPoint(e)});
+wrap.addEventListener('pointermove',e=>{if(wrap.hasPointerCapture&&wrap.hasPointerCapture(e.pointerId))fromPoint(e)});
 bar.addEventListener('keydown',e=>{
- const d={ArrowRight:1,ArrowUp:1,ArrowLeft:-1,ArrowDown:-1,PageUp:10,PageDown:-10}[e.key];
+ const d={ArrowRight:1,ArrowUp:1,ArrowLeft:-1,ArrowDown:-1,PageUp:10,PageDown:-10,Home:-100,End:100}[e.key];
  if(d){e.preventDefault();val=Math.max(0,Math.min(100,val+d));render()}
 });
 const re=()=>{place();render()};
-matchMedia('(orientation:portrait)').addEventListener('change',re);
+const mq=matchMedia('(orientation:portrait)');
+if(mq.addEventListener)mq.addEventListener('change',re);else if(mq.addListener)mq.addListener(re);
+addEventListener('pageshow',re);
 place();setLang(lang);
 }
 </script>
-<script>if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}</script>
+<script>
+if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){
+ let reloaded=false;
+ navigator.serviceWorker.addEventListener('controllerchange',()=>{if(reloaded)return;reloaded=true;location.reload()});
+ addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').then(r=>{document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')r.update().catch(()=>{})})}).catch(()=>{})});
+}
+</script>
 </body>
 </html>
