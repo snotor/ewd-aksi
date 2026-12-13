@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="EW-D aksi">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#FAFAF8">
+<title>EW-D aksi</title>
+<meta name="claude:search" content="A bilingual Hungarian and English, one-screen battery translator for a wireless handheld microphone running on rechargeable AA cells. Drag along a single bar with two percentage scales, what the transmitter shows and the real charge, and read off the estimated time left. The bar lies flat in landscape and stands upright in portrait, in a calm black-and-white editorial look. Also known as a battery gauge, runtime lookup or charge converter.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;500&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#FAFAF8,#121212);--ink:light-dark(#141414,#F2F2EE);--mute:light-dark(#8A8A86,#8F8F8A);--real-ink:light-dark(#6B6A66,#A8A8A3);--track:light-dark(#ECEBE6,#232322);--fill:light-dark(#141414,#F2F2EE);--real:light-dark(#BDBBB4,#555552);--warn:#C8371D}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+main{height:100dvh;display:grid;gap:clamp(16px,3vw,40px);padding:max(20px,env(safe-area-inset-top)) max(24px,env(safe-area-inset-right)) max(20px,env(safe-area-inset-bottom)) max(24px,env(safe-area-inset-left));grid-template-rows:auto 1fr auto;grid-template-areas:"head" "read" "bar"}
+header{grid-area:head;border-bottom:1px solid var(--ink);padding-bottom:12px;display:flex;justify-content:space-between;align-items:baseline;gap:4px 16px;flex-wrap:wrap}
+h1{margin:0;font:300 clamp(22px,3vw,30px)/1.1 "Inter Tight",sans-serif;letter-spacing:-.01em}
+h1 span{color:var(--mute)}
+header p{margin:0;color:var(--mute);font-size:14px;font-variant-numeric:normal}
+#read{grid-area:read;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,3vw,40px);align-content:end}
+.v{border-top:1px solid var(--ink);padding-top:12px}
+.v small{display:block;color:var(--mute);font-size:14px}
+.v b{display:block;font:300 clamp(40px,min(8vw,13vh),104px)/1 "Inter Tight",sans-serif;letter-spacing:-.03em;margin-top:6px}
+.v b i{font-style:normal;font-size:.42em;color:var(--mute);letter-spacing:0;margin-left:.08em}
+.v.main b{font-weight:500}
+.n{display:inline-block}
+#note{grid-column:1/-1;margin:0;color:var(--mute);font-size:15px;min-height:3em;font-variant-numeric:normal;max-width:60ch}
+#note.warn{color:var(--warn);font-weight:500}
+
+#barwrap{grid-area:bar;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto 22px 96px 22px auto;grid-template-areas:"tm" "sm" "bar" "sr" "key";touch-action:none}
+.st{font-size:12px;color:var(--mute)}
+#tm{grid-area:tm}
+.sc{position:relative;font-size:13px}
+#sm{grid-area:sm;color:var(--ink)}#sr{grid-area:sr;color:var(--real-ink)}
+.k{position:absolute;line-height:1;white-space:nowrap}
+.k::before{content:"";position:absolute;background:currentColor;opacity:.5}
+#sm .k{bottom:0;transform:translateX(-50%)}#sr .k{top:0;transform:translateX(-50%)}
+#sm .k s{position:relative;top:-8px}#sr .k s{position:relative;top:8px}
+.k s{text-decoration:none}
+#sm .k::before{left:50%;bottom:0;width:1px;height:5px}#sr .k::before{left:50%;top:0;width:1px;height:5px}
+.k.m::before{opacity:.3}
+#bar{grid-area:bar;position:relative;border-radius:20px;background:var(--track);cursor:pointer;outline:none;overflow:hidden}
+#bar:focus-visible{box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--ink)}
+#realf,#fill{position:absolute;left:0;top:0;bottom:0}
+#realf{background:var(--real)}
+#fill{background:var(--fill)}
+#knob{position:absolute;top:0;bottom:0;width:6px;margin-left:-3px;background:var(--warn);border-radius:3px}
+#key{grid-area:key;white-space:nowrap;display:flex;gap:20px;flex-wrap:wrap;color:var(--mute);font-size:13px;padding-top:6px}
+#key span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--fill)}
+#key span+span::before{background:var(--real)}
+#tm{display:none}
+
+@media (orientation:portrait){
+ main{grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto 1fr;grid-template-areas:"head head" "bar read"}
+ #read{grid-template-columns:minmax(0,1fr);align-content:center}
+ #barwrap{grid-template-columns:36px clamp(80px,14vw,112px) 36px;grid-template-rows:minmax(0,1fr) auto;grid-template-areas:"sm bar sr" "key key key";height:100%;padding-top:8px;row-gap:14px}
+ #sm .k,#sr .k{top:auto;bottom:auto;transform:translateY(50%)}
+ #sm .k{right:0}#sr .k{left:0}
+ #sm .k s{top:0;right:9px;position:absolute;transform:translateY(-50%)}
+ #sr .k s{top:0;left:9px;position:absolute;transform:translateY(-50%)}
+ #sm .k::before{left:auto;right:0;bottom:auto;top:0;width:5px;height:1px}
+ #sr .k::before{left:0;top:0;width:5px;height:1px}
+ #realf,#fill{top:auto;left:0;right:0;bottom:0}
+ #knob{left:0!important;right:0;top:auto;width:auto;height:6px;margin:0 0 -3px}
+ #key{flex-direction:column;gap:6px}
+}
+@media (orientation:landscape) and (max-height:520px){
+ main{gap:10px;padding-top:max(12px,env(safe-area-inset-top));padding-bottom:max(10px,env(safe-area-inset-bottom))}
+ header{padding-bottom:8px}h1{font-size:20px}
+ .v{padding-top:6px}.v small{font-size:12px}.v b{margin-top:2px}
+ #note{font-size:13px;min-height:1.5em}
+ #barwrap{grid-template-rows:auto 18px 56px 18px auto}#bar{border-radius:14px}
+ #key{padding-top:2px}
+}
+@media (max-width:520px){#note{font-size:14px}#barwrap{grid-template-columns:30px 64px 30px!important}.v b{font-size:52px}}
+</style>
+<main>
+ <header>
+  <h1><t data-k="title">Mic battery</t> <span data-k="sub">with Eneloop Pro</span></h1>
+  <p><t data-k="hint">Drag the bar to the percentage your mic shows</t></p>
+ </header>
+
+ <section id="read" aria-live="polite">
+  <div class="v"><small data-k="mic">Mic shows</small><b id="o1"></b></div>
+  <div class="v main"><small data-k="time">Time left</small><b id="o2"></b></div>
+  <div class="v"><small data-k="real">Real charge</small><b id="o3"></b></div>
+  <p id="note"></p>
+ </section>
+
+ <div id="barwrap">
+  <div class="st" id="tm"></div>
+  <div class="sc" id="sm" aria-hidden="true"></div>
+  <div id="bar" role="slider" tabindex="0" aria-label="Percentage shown on the microphone" aria-valuemin="0" aria-valuemax="100">
+   <div id="realf"></div><div id="fill"></div><div id="knob"></div>
+  </div>
+  <div class="sc" id="sr" aria-hidden="true"></div>
+  <div id="key"><span data-k="mic">Mic shows</span><span data-k="real">Real charge</span></div>
+ </div>
+</main>
+
+<script>
+{
+// Estimate from readings on 13 Dec 2026 (EW-D SKM, Eneloop Pro): ~90% when full, 55% at 10:30 -> 46% at 11:14.
+const X=[0,10,20,30,40,46,50,55,56,60,70,80,90,100];
+const Y=[0,20,60,110,160,190,210,234,239,244,277,310,320,320];
+const TOTAL=320;
+const mins=p=>{for(let i=1;i<X.length;i++)if(p<=X[i]){const t=(p-X[i-1])/(X[i]-X[i-1]);return Y[i-1]+t*(Y[i]-Y[i-1])}return TOTAL};
+const micFor=r=>{const m=r/100*TOTAL;for(let i=1;i<X.length;i++)if(m<=Y[i]&&Y[i]>Y[i-1])return X[i-1]+(m-Y[i-1])/(Y[i]-Y[i-1])*(X[i]-X[i-1]);return 90};
+const $=id=>document.getElementById(id);
+const bar=$('bar'),fill=$('fill'),realf=$('realf'),knob=$('knob'),wrap=$('barwrap');
+const portrait=()=>matchMedia('(orientation:portrait)').matches;
+let val=50;
+const T={
+ en:{title:'Mic battery',sub:'with Eneloop Pro',hint:'Drag the bar to the percentage your mic shows',hr:'h',mic:'Mic shows',time:'Time left',real:'Real charge',
+  ok:'Estimate for indoor use. In the cold (around 0 °C) expect about 10–25% less time.',low:'Less than an hour left. Have a fresh pair ready.',empty:'Change the batteries now.',
+  aria:'Percentage shown on the microphone',at:(v,r,h,m)=>`${v} percent shown, real charge ${r} percent, about ${h} hours ${m} minutes left`},
+ hu:{title:'Sennheiser EW-D aksi',sub:'Eneloop Pro',hint:'Húzd a sávot a mikrofonon látható százalékra',hr:'ó',mic:'Amit a mikrofon mutat',time:'Hátralévő idő',real:'Valós töltöttség',
+  ok:'Becslés beltéri használatra. Hidegben (0 °C körül) kb. 10–25%-kal kevesebb.',low:'Kevesebb mint egy óra van hátra. Készíts elő egy friss párt.',empty:'Most cseréld az elemeket.',
+  aria:'A mikrofonon látható százalék',at:(v,r,h,m)=>`A mikrofon ${v} százalékot mutat, valós töltöttség ${r} százalék, kb. ${h} óra ${m} perc van hátra`}
+};
+let lang=String((navigator.languages&&navigator.languages[0])||navigator.language||'en').toLowerCase().startsWith('hu')?'hu':'en';
+function setLang(l){lang=l;document.documentElement.lang=l;
+ for(const el of document.querySelectorAll('[data-k]'))el.textContent=T[l][el.dataset.k];
+ document.getElementById('bar').setAttribute('aria-label',T[l].aria);
+ render();}
+try{const s=localStorage.getItem('micpct');if(s!==null&&+s>=0&&+s<=100)val=+s}catch(e){}
+
+const marks=fn=>[0,10,20,30,40,50,60,70,80,90,100].map(v=>`<span class="k${v%20?' m':''}" data-p="${fn(v)}">${v%20?'':`<s>${v}</s>`}</span>`).join('');
+$('sm').innerHTML=marks(v=>v);
+$('sr').innerHTML=marks(micFor);
+const place=()=>{const p=portrait();for(const k of wrap.querySelectorAll('.k')){k.style.left=k.style.bottom='';k.style[p?'bottom':'left']=k.dataset.p+'%'}};
+
+function render(){
+ const m=Math.round(mins(val)),real=Math.round(m/TOTAL*100);
+ const h=Math.floor(m/60),mm=m%60;
+ $('o1').innerHTML=`<span class=n>${val}</span><i>%</i>`;
+ $('o2').innerHTML=`${h}:${String(mm).padStart(2,'0')}<i>${T[lang].hr}</i>`;
+ $('o3').innerHTML=`<span class=n>${real}</span><i>%</i>`;
+ const n=$('note');
+ if(val<=10){n.textContent=T[lang].empty;n.className='warn'}
+ else if(val<=20){n.textContent=T[lang].low;n.className=''}
+ else{n.textContent=T[lang].ok;n.className=''}
+ const p=portrait(),k=p?'height':'width';
+ fill.style.width=fill.style.height=realf.style.width=realf.style.height='';
+ fill.style[k]=val+'%';realf.style[k]=real+'%';
+ knob.style.left=knob.style.bottom='';
+ if(p)knob.style.bottom=val+'%';else knob.style.left=val+'%';
+ bar.setAttribute('aria-valuenow',val);
+ bar.setAttribute('aria-valuetext',T[lang].at(val,real,h,mm));
+ try{localStorage.setItem('micpct',val)}catch(e){}
+}
+function fromPoint(e){
+ const r=bar.getBoundingClientRect();
+ const f=portrait()?(r.bottom-e.clientY)/r.height:(e.clientX-r.left)/r.width;
+ val=Math.max(0,Math.min(100,Math.round(f*100)));render();
+}
+wrap.addEventListener('pointerdown',e=>{wrap.setPointerCapture(e.pointerId);fromPoint(e)});
+wrap.addEventListener('pointermove',e=>{if(wrap.hasPointerCapture(e.pointerId))fromPoint(e)});
+bar.addEventListener('keydown',e=>{
+ const d={ArrowRight:1,ArrowUp:1,ArrowLeft:-1,ArrowDown:-1,PageUp:10,PageDown:-10}[e.key];
+ if(d){e.preventDefault();val=Math.max(0,Math.min(100,val+d));render()}
+});
+const re=()=>{place();render()};
+matchMedia('(orientation:portrait)').addEventListener('change',re);
+place();setLang(lang);
+}
+</script>
+<script>if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}</script>
+</body>
+</html>
